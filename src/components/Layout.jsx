@@ -18,6 +18,7 @@ export default function Layout({ children }) {
   const { logout } = React.useContext(AppContext)
   const navigate = useNavigate()
   const location = useLocation()
+  const [sidebarOpen, setSidebarOpen] = React.useState(false)
 
   const handleLogout = () => {
     logout()
@@ -29,10 +30,26 @@ export default function Layout({ children }) {
     return item?.label || 'Dashboard'
   }, [location.pathname])
 
+  const handleNavClick = () => {
+    setSidebarOpen(false)
+  }
+
   return (
     <>
       <div className="app-shell">
-        <aside className="sidebar">
+        <button
+          className="mobile-menu-toggle"
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        {sidebarOpen && (
+          <div className="sidebar-overlay" onClick={() => setSidebarOpen(false)} />
+        )}
+        <aside className={`sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}>
           <div>
             <div className="sidebar-logo">NeuroAudit</div>
             <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>
@@ -44,6 +61,7 @@ export default function Layout({ children }) {
               <NavLink
                 key={item.to}
                 to={item.to}
+                onClick={handleNavClick}
                 className={({ isActive }) =>
                   ['nav-item', isActive ? 'active' : ''].join(' ').trim()
                 }
@@ -69,11 +87,20 @@ export default function Layout({ children }) {
         <main className="main">
           <header className="topbar">
             <div className="topbar-left">
+              <button
+                className="mobile-menu-toggle-inline"
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+                aria-label="Toggle menu"
+              >
+                <span></span>
+                <span></span>
+                <span></span>
+              </button>
               <div className="env-pill">Environment: PROD</div>
-              <div>{pageLabel}</div>
+              <div className="page-label-mobile">{pageLabel}</div>
             </div>
             <div className="topbar-right">
-              <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>Security Lead</div>
+              <div className="topbar-user-label">Security Lead</div>
               <div className="avatar">JG</div>
             </div>
           </header>

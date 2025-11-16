@@ -34,38 +34,40 @@ export default function Approvals() {
       <div className="columns-2">
         <div className="card">
           <div className="card-header">Pending requests</div>
-          <table className="table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Agent</th>
-                <th>Requested at</th>
-                <th>Risk</th>
-              </tr>
-            </thead>
-            <tbody>
-              {QUEUE.map((req) => (
-                <tr
-                  key={req.id}
-                  onClick={() => setSelected(req)}
-                  style={{ cursor: 'pointer' }}
-                >
-                  <td>{req.id}</td>
-                  <td>{req.agent}</td>
-                  <td>{req.ts}</td>
-                  <td>
-                    <span
-                      className={
-                        'badge ' + (req.risk === 'Critical' ? 'danger' : 'warning')
-                      }
-                    >
-                      {req.risk}
-                    </span>
-                  </td>
+          <div className="table-wrapper">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Agent</th>
+                  <th>Requested at</th>
+                  <th>Risk</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {QUEUE.map((req) => (
+                  <tr
+                    key={req.id}
+                    onClick={() => setSelected(req)}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <td>{req.id}</td>
+                    <td>{req.agent}</td>
+                    <td>{req.ts}</td>
+                    <td>
+                      <span
+                        className={
+                          'badge ' + (req.risk === 'Critical' ? 'danger' : 'warning')
+                        }
+                      >
+                        {req.risk}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
         <div className="card">
           <div className="card-header">Request details</div>
@@ -87,7 +89,7 @@ export default function Approvals() {
                 <div style={{ fontWeight: 500, marginBottom: 4 }}>Why this needs review</div>
                 <div style={{ color: 'var(--text-muted)' }}>{selected.reason}</div>
               </div>
-              <div style={{ display: 'flex', gap: 8 }}>
+              <div className="approval-actions">
                 <button className="btn">Approve</button>
                 <button className="btn danger">Deny</button>
                 <button className="btn secondary">Mark for follow-up</button>

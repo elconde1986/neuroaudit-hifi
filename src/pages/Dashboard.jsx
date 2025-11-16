@@ -76,40 +76,42 @@ export default function Dashboard() {
       <div className="columns-2">
         <div className="card">
           <div className="card-header">Recent high-risk actions</div>
-          <table className="table">
-            <thead>
-              <tr>
-                <th>Timestamp</th>
-                <th>Agent</th>
-                <th>Action</th>
-                <th>System</th>
-                <th>Risk</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {MOCK_RISKS.map((row, idx) => (
-                <tr key={idx}>
-                  <td>{row.ts}</td>
-                  <td>{row.agent}</td>
-                  <td>{row.action}</td>
-                  <td>{row.system}</td>
-                  <td>
-                    <span className="badge danger">{row.risk}</span>
-                  </td>
-                  <td>
-                    <span
-                      className={
-                        'badge ' + (row.status === 'Blocked' ? 'danger' : 'success')
-                      }
-                    >
-                      {row.status}
-                    </span>
-                  </td>
+          <div className="table-wrapper">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Agent</th>
+                  <th>Action</th>
+                  <th>System</th>
+                  <th>Risk</th>
+                  <th>Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {MOCK_RISKS.map((row, idx) => (
+                  <tr key={idx}>
+                    <td>{row.ts}</td>
+                    <td>{row.agent}</td>
+                    <td>{row.action}</td>
+                    <td>{row.system}</td>
+                    <td>
+                      <span className="badge danger">{row.risk}</span>
+                    </td>
+                    <td>
+                      <span
+                        className={
+                          'badge ' + (row.status === 'Blocked' ? 'danger' : 'success')
+                        }
+                      >
+                        {row.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
         <div className="card">
           <div className="card-header">Top active agents</div>

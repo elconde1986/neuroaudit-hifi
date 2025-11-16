@@ -59,51 +59,53 @@ export default function ActivityLog() {
       </div>
 
       <div className="card">
-        <table className="table">
-          <thead>
-            <tr>
-              <th>Timestamp</th>
-              <th>Agent</th>
-              <th>Action</th>
-              <th>System</th>
-              <th>Risk</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ROWS.map((row, idx) => (
-              <tr key={idx}>
-                <td>{row.ts}</td>
-                <td>{row.agent}</td>
-                <td>{row.action}</td>
-                <td>{row.system}</td>
-                <td>
-                  <span
-                    className={
-                      'badge ' +
-                      (row.risk === 'Critical'
-                        ? 'danger'
-                        : row.risk === 'High'
-                        ? 'warning'
-                        : 'success')
-                    }
-                  >
-                    {row.risk}
-                  </span>
-                </td>
-                <td>
-                  <span
-                    className={
-                      'badge ' + (row.status === 'Blocked' ? 'danger' : 'success')
-                    }
-                  >
-                    {row.status}
-                  </span>
-                </td>
+        <div className="table-wrapper">
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Agent</th>
+                <th>Action</th>
+                <th>System</th>
+                <th>Risk</th>
+                <th>Status</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {ROWS.map((row, idx) => (
+                <tr key={idx}>
+                  <td>{row.ts}</td>
+                  <td>{row.agent}</td>
+                  <td>{row.action}</td>
+                  <td>{row.system}</td>
+                  <td>
+                    <span
+                      className={
+                        'badge ' +
+                        (row.risk === 'Critical'
+                          ? 'danger'
+                          : row.risk === 'High'
+                          ? 'warning'
+                          : 'success')
+                      }
+                    >
+                      {row.risk}
+                    </span>
+                  </td>
+                  <td>
+                    <span
+                      className={
+                        'badge ' + (row.status === 'Blocked' ? 'danger' : 'success')
+                      }
+                    >
+                      {row.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </>
   )

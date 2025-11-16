@@ -17,32 +17,34 @@ export default function Integrations() {
         </div>
       </div>
       <div className="card">
-        <table className="table">
-          <thead>
-            <tr>
-              <th>System</th>
-              <th>Status</th>
-              <th>Scope</th>
-            </tr>
-          </thead>
-          <tbody>
-            {INTEGRATIONS.map((i) => (
-              <tr key={i.name}>
-                <td>{i.name}</td>
-                <td>
-                  <span
-                    className={
-                      'badge ' + (i.status === 'Connected' ? 'success' : 'warning')
-                    }
-                  >
-                    {i.status}
-                  </span>
-                </td>
-                <td>{i.scope}</td>
+        <div className="table-wrapper">
+          <table className="table">
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>Status</th>
+                <th>Scope</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {INTEGRATIONS.map((i) => (
+                <tr key={i.name}>
+                  <td>{i.name}</td>
+                  <td>
+                    <span
+                      className={
+                        'badge ' + (i.status === 'Connected' ? 'success' : 'warning')
+                      }
+                    >
+                      {i.status}
+                    </span>
+                  </td>
+                  <td>{i.scope}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <button className="btn secondary" style={{ marginTop: 12 }}>
           + Add integration
         </button>

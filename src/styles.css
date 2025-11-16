@@ -330,24 +330,274 @@ a {
   gap: 16px;
 }
 
+/* Mobile Menu Toggle */
+.mobile-menu-toggle {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  width: 40px;
+  height: 40px;
+  background: #020817;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.mobile-menu-toggle span {
+  width: 20px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.mobile-menu-toggle-inline {
+  display: none;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mobile-menu-toggle-inline span {
+  width: 16px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 45;
+  backdrop-filter: blur(4px);
+}
+
+.page-label-mobile {
+  display: none;
+}
+
+.topbar-user-label {
+  display: block;
+}
+
+/* Table wrapper for horizontal scroll */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table {
+  min-width: 600px;
+}
+
 @media (max-width: 960px) {
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .mobile-menu-toggle-inline {
+    display: flex;
+  }
+
+  .page-label-mobile {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
   .app-shell {
     flex-direction: column;
   }
+
   .sidebar {
-    width: 100%;
-    flex-direction: row;
-    overflow-x: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 280px;
+    max-width: 85vw;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 2px 0 20px rgba(0, 0, 0, 0.5);
   }
+
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: block;
+  }
+
   .main {
     flex: 1;
+    width: 100%;
   }
+
+  .topbar {
+    padding: 0 12px;
+    height: 56px;
+  }
+
+  .topbar-left {
+    gap: 8px;
+  }
+
+  .topbar-user-label {
+    display: none;
+  }
+
+  .env-pill {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  .content {
+    padding: 16px 12px;
+  }
+
   .grid-3 {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
+
   .columns-2 {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
+
+  .card {
+    padding: 12px;
+  }
+
+  .page-title {
+    font-size: 18px;
+  }
+
+  .page-subtitle {
+    font-size: 12px;
+  }
+
+  .card-metric {
+    font-size: 22px;
+  }
+
+  .auth-card {
+    width: calc(100% - 32px);
+    max-width: 420px;
+    margin: 16px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mobile-menu-toggle {
+    top: 8px;
+    left: 8px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .topbar {
+    height: 52px;
+    padding: 0 8px;
+  }
+
+  .topbar-left {
+    gap: 6px;
+  }
+
+  .env-pill {
+    display: none;
+  }
+
+  .content {
+    padding: 12px 8px;
+  }
+
+  .card {
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .page-title {
+    font-size: 16px;
+  }
+
+  .card-metric {
+    font-size: 20px;
+  }
+
+  .table {
+    font-size: 11px;
+    min-width: 500px;
+  }
+
+  .table th,
+  .table td {
+    padding: 6px 8px;
+  }
+
+  .btn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .auth-card {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .auth-title {
+    font-size: 20px;
+  }
+
+  .approval-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .approval-actions .btn {
+    width: 100%;
+  }
+
+  .pills-row {
+    gap: 4px;
+    font-size: 10px;
+  }
+
+  .chip {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+}
+
+.approval-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .chatbot-toggle {
@@ -458,7 +708,7 @@ a {
   border-top: 1px solid var(--border-subtle);
 }
 
-chatbot-input {
+.chatbot-input {
   flex: 1;
   border-radius: 999px;
   border: 1px solid var(--border-subtle);
@@ -473,10 +723,68 @@ chatbot-input {
   border-color: var(--accent-soft);
 }
 
+@media (max-width: 768px) {
+  .chatbot-toggle {
+    right: 12px;
+    bottom: 12px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .chatbot-panel {
+    right: 12px;
+    left: 12px;
+    bottom: 68px;
+    width: auto;
+    max-height: calc(100vh - 100px);
+  }
+
+  .chatbot-macros {
+    padding: 8px;
+  }
+
+  .chatbot-macro {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+}
+
 @media (max-width: 600px) {
   .chatbot-panel {
-    right: 10px;
-    left: 10px;
-    width: auto;
+    right: 8px;
+    left: 8px;
+    bottom: 64px;
+    max-height: calc(100vh - 80px);
+  }
+
+  .chatbot-header {
+    padding: 8px 10px 6px;
+  }
+
+  .chatbot-messages {
+    padding: 6px 8px 4px;
+  }
+
+  .chatbot-msg-bot,
+  .chatbot-msg-user {
+    font-size: 11px;
+    padding: 5px 6px;
+  }
+
+  .chatbot-msg-bot {
+    margin-right: 20px;
+  }
+
+  .chatbot-msg-user {
+    margin-left: 20px;
+  }
+
+  .chatbot-input-row {
+    padding: 6px;
+  }
+
+  .chatbot-input {
+    font-size: 11px;
+    padding: 5px 8px;
   }
 }

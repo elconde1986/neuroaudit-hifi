@@ -33,34 +33,36 @@ export default function Agents() {
         </div>
       </div>
       <div className="card">
-        <table className="table">
-          <thead>
-            <tr>
-              <th>Agent</th>
-              <th>Systems</th>
-              <th>Risk tier</th>
-            </tr>
-          </thead>
-          <tbody>
-            {AGENTS.map((a) => (
-              <tr
-                key={a.id}
-                style={{ cursor: 'pointer' }}
-                onClick={() => navigate(`/agents/${a.id}`)}
-              >
-                <td>{a.name}</td>
-                <td>{a.systems}</td>
-                <td>
-                  <span
-                    className={'badge ' + (a.risk === 'High' ? 'danger' : 'warning')}
-                  >
-                    {a.risk}
-                  </span>
-                </td>
+        <div className="table-wrapper">
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th>Systems</th>
+                <th>Risk tier</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {AGENTS.map((a) => (
+                <tr
+                  key={a.id}
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => navigate(`/agents/${a.id}`)}
+                >
+                  <td>{a.name}</td>
+                  <td>{a.systems}</td>
+                  <td>
+                    <span
+                      className={'badge ' + (a.risk === 'High' ? 'danger' : 'warning')}
+                    >
+                      {a.risk}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </>
   )
